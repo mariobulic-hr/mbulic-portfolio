@@ -1,49 +1,165 @@
-.formPrompt {
-    padding: 2rem;
-    background-color: var(--dark-accent);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    margin-bottom: 2rem;
+/*
+ * Palette is unchanged: dark-background, dark-accent, primary-accent, light-accent.
+ * The visual work here is in surface depth, field treatment, and hierarchy.
+ */
+
+.formWrapper {
+    max-width: 720px;
+    margin: 0 auto;
 }
+
+/* One continuous card: prompt and fields share a panel, separated by a hairline
+   rather than a gap, so the form reads as a single object. */
+.panel {
+    background-color: var(--dark-accent);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+/* --- Progress --- */
+
+.progress {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.progressLabel {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--light-accent);
+}
+
+.progressTitle {
+    color: var(--primary-accent);
+}
+
+/* Segmented track: one cell per step, so progress is countable at a glance. */
+.progressTrack {
+    display: flex;
+    gap: 4px;
+}
+
+.progressSegment {
+    position: relative;
+    flex: 1;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+}
+
+.progressSegment::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--primary-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+}
+
+.progressSegmentFilled::after {
+    transform: scaleX(1);
+}
+
+/* --- Prompt --- */
+
+.formPrompt {
+    margin: 0;
+    padding: 1.5rem 2rem;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    /* Faint accent wash so the prompt reads as the form speaking, not a field. */
+    background: linear-gradient(
+        180deg,
+        rgba(255, 113, 91, 0.05) 0%,
+        rgba(255, 113, 91, 0) 100%
+    );
+}
+
+.formPromptMark {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background-color: var(--primary-accent);
+    margin-bottom: 1rem;
+}
+
+/* --- Form --- */
 
 .form {
     padding: 2rem;
-    background-color: var(--dark-accent);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.nameFields {
-    @media screen and (max-width: 480px) {
-        flex-direction: column;
-        gap: 0;
-    };
 }
 
 .formGroup {
     margin-bottom: 1.5rem;
 }
 
-.formGroup label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-    font-size: 0.8rem;
-    color: var(--primary-accent);
-    text-transform: uppercase;
-
+.formGroup:last-child {
+    margin-bottom: 0;
 }
 
+.formGroup label {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-weight: 600;
+    font-size: 0.72rem;
+    color: var(--light-background);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.optional {
+    color: var(--light-accent);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+    font-size: 0.78rem;
+}
+
+/* Inset dark fields instead of white slabs: they sit *in* the panel rather than
+   on top of it, which keeps the dark theme intact. */
 .formGroup input,
 .formGroup select,
 .formGroup textarea {
     width: 100%;
-    padding: 0.75rem;
-    background-color: #fff;
+    padding: 0.85rem 1rem;
+    background-color: rgba(0, 0, 0, 0.22);
+    color: #fff;
     font-size: 1rem;
-    transition: border-color 0.3s ease;
-    border: 2px solid transparent;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: var(--border-radius);
     font-family: var(--primary-font);
-    font-weight: 600;
+    font-weight: 500;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formGroup textarea {
+    resize: vertical;
+    min-height: 9rem;
+    line-height: 1.6;
+}
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+    color: #6f757c;
+    font-weight: 400;
+}
+
+.formGroup input:hover,
+.formGroup select:hover,
+.formGroup textarea:hover {
+    border-color: rgba(255, 255, 255, 0.22);
 }
 
 .formGroup input:focus,
@@ -51,59 +167,33 @@
 .formGroup textarea:focus {
     outline: none;
     border-color: var(--primary-accent);
+    background-color: rgba(0, 0, 0, 0.32);
+    box-shadow: 0 0 0 3px rgba(255, 113, 91, 0.16);
+}
+
+.formGroup input:focus-visible,
+.formGroup select:focus-visible,
+.formGroup textarea:focus-visible {
+    outline: 2px solid transparent;
+}
+
+/* Native select needs an explicit arrow once the default chrome is restyled. */
+.formGroup select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--primary-accent) 50%),
+        linear-gradient(135deg, var(--primary-accent) 50%, transparent 50%);
+    background-position: calc(100% - 20px) calc(50% + 2px), calc(100% - 15px) calc(50% + 2px);
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 2.75rem;
+    cursor: pointer;
 }
 
 .formGroup option {
     font-family: var(--primary-font);
     font-weight: 400;
-}
-
-.reviewDetails h2 {
-    margin-top: 0;
-}
-
-.reviewDetailsGroup {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    margin-bottom: .5rem;
-}
-
-.reviewDetailsLabel {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--primary-accent);
-    text-transform: uppercase;
-}
-
-.reviewDetailsValue {
-    word-break: break-word;
-    overflow-wrap: break-word;
-    hyphens: auto;
-    max-width: 100%;
-}
-
-.errorInput {
-    border-color: #ff4444 !important;
-}
-
-.errorMessage {
-    display: block;
-    color: #ff4444;
-    font-size: 0.875rem;
-    margin-top: 0.25rem;
-}
-
-.submitButton {
-    margin: 4rem auto 1rem;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .form {
-        padding: 1.5rem;
-        margin: 0;
-    }
+    background-color: var(--dark-accent);
+    color: #fff;
 }
 
 .nameFields {
@@ -116,9 +206,284 @@
     flex: 1;
 }
 
-.buttonContainer {
-    margin-top: 1rem;
+/* --- Helper text, counters, errors --- */
+
+.hint {
+    display: block;
+    margin-top: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--light-accent);
+}
+
+.counterRow {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-top: 0.45rem;
+}
+
+.counterRow .hint,
+.counterRow .errorMessage {
+    margin-top: 0;
+}
+
+.counter,
+.counterDone {
+    flex-shrink: 0;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--light-accent);
+    transition: color 0.2s ease;
+}
+
+.counterDone {
+    color: var(--primary-accent);
+}
+
+/*
+ * Errors use amber, not red. The brand accent (#ff715b) is already a warm red,
+ * so a red error state would not read as distinct from ordinary UI.
+ */
+.errorInput {
+    border-color: #ffc857 !important;
+    background-color: rgba(255, 200, 87, 0.06) !important;
+}
+
+.errorInput:focus {
+    box-shadow: 0 0 0 3px rgba(255, 200, 87, 0.16) !important;
+}
+
+.errorMessage {
+    display: block;
+    color: #ffc857;
+    font-size: 0.84rem;
+    margin-top: 0.45rem;
+}
+
+.submitError {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin: 1.5rem 0 0;
+    padding: 1rem;
+    background-color: rgba(255, 200, 87, 0.1);
+    border-left: 3px solid #ffc857;
+    color: #ffc857;
+    font-size: 0.95rem;
+}
+
+/* --- Review step --- */
+
+.reviewDetails {
+    margin: 0;
+}
+
+.reviewDetailsGroup {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+    @media (max-width: 560px) {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+}
+
+.reviewDetailsGroup:first-child {
+    padding-top: 0;
+}
+
+.reviewDetailsGroup:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.reviewDetailsLabel {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--light-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.reviewDetailsValue {
+    margin: 0;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    max-width: 100%;
+}
+
+.submitButton {
+    margin: 2rem auto 0;
     width: 100%;
+    max-width: 320px;
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.submitButton:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.reassurance {
+    margin: 1rem 0 0;
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--light-accent);
+}
+
+/* --- Navigation --- */
+
+.buttonContainer {
+    margin-top: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+/* Back is a quiet text button so it never competes with Continue. */
+.backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 0.75rem 0;
+    background: none;
+    border: none;
+    color: var(--light-accent);
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.backButton:hover:not(:disabled) {
+    background: none;
+    border: none;
+    color: var(--primary-accent);
+}
+
+.backButton:disabled {
+    background: none;
+    border: none;
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.nextButton {
+    gap: 0.4rem;
+    margin-left: auto;
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.nextButton:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 768px) {
+    .form {
+        padding: 1.5rem;
+    }
+
+    .formPrompt {
+        padding: 1.25rem 1.5rem;
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .nameFields {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .progressSegment::after,
+    .counter,
+    .counterDone,
+    .submitButton,
+    .nextButton,
+    .backButton,
+    .formGroup input,
+    .formGroup select,
+    .formGroup textarea {
+        transition: none;
+    }
+
+    .submitButton:active:not(:disabled),
+    .nextButton:active {
+        transform: none;
+    }
+}
+
+/* --- Restored draft notice --- */
+
+.draftNotice {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.85rem;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 1.25rem;
+    background-color: rgba(255, 113, 91, 0.08);
+    border-left: 3px solid var(--primary-accent);
+    color: var(--light-background);
+    font-size: 0.9rem;
+}
+
+.draftNoticeText {
+    flex: 1;
+    min-width: 12rem;
+}
+
+.draftNoticeActions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+/* Text buttons: this is an offer, not a call to action competing with Continue. */
+.draftRestore,
+.draftDismiss {
+    min-width: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.draftRestore {
+    color: var(--primary-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.draftRestore:hover {
+    background: none;
+    border: none;
+    color: #fff;
+}
+
+.draftDismiss {
+    color: var(--light-accent);
+}
+
+.draftDismiss:hover {
+    background: none;
+    border: none;
+    color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .draftRestore,
+    .draftDismiss {
+        transition: none;
+    }
 }
