@@ -10,6 +10,7 @@ technologies:
   - Hosting and Deployment
   - Domain
 updatedAt: '2025-03-22T13:13:14.342Z'
+status: published
 ---
 
 ### Case Study: Skiljo.com WordPress Website Development & Deployment

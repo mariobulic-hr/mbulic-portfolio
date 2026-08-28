@@ -89,6 +89,12 @@ All content edits are code edits — change the Markdown, commit, redeploy.
 - Frontmatter is required. Stories need `title`, `subtitle`, `publishedDate`, `updatedAt`;
   projects need `title`, `subtitle`, `role`, `timeStart`, `timeEnd`, `technologies`, `updatedAt`
   plus optional `projectURL` / `githubURL`. The types live in `src/content/index.ts`.
+- **`status: draft` keeps an entry in the repo but off the site.** It is filtered out of the
+  indexes, the sitemap, and `generateStaticParams`, so a production build never creates its
+  route. Omitting `status` means published — only the literal `draft` hides an entry. To publish,
+  flip it to `published` (or delete the line) and redeploy.
+- Drafts remain reachable by direct URL in `pnpm dev` so a work-in-progress can be previewed.
+  That is the only place they resolve; `getProjects` / `getStories` never return them.
 - Ordering is automatic: stories sort by `publishedDate`, projects by `timeStart`, descending.
 - Bodies are GitHub-Flavored Markdown: headings, **bold**, _italic_, `code`, fenced code blocks
   with syntax highlighting, block quotes, lists, tables, strikethrough, and links. Headings get

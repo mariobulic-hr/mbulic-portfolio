@@ -17,6 +17,7 @@ technologies:
   - GitHub
   - SVN
 updatedAt: '2025-03-20T17:39:11.491Z'
+status: published
 ---
 
 ### Frontend Engineer at TripAdvisor

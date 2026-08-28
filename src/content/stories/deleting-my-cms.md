@@ -3,6 +3,7 @@ title: 'I Deleted My CMS: Migrating a Payload + Supabase Portfolio to Static Mar
 subtitle: Why a database for six projects and one blog post was the wrong tool
 publishedDate: '2026-08-28T09:00:00.000Z'
 updatedAt: '2026-08-28T09:00:00.000Z'
+status: draft
 ---
 
 <!--

@@ -10,6 +10,7 @@ technologies:
   - Selenium
   - Ruby on Rails
 updatedAt: '2025-03-20T18:49:19.623Z'
+status: published
 ---
 
 ## Case Study: Streamlining Time Management for Teladoc – Devot.com

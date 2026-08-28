@@ -11,6 +11,7 @@ technologies:
   - Nginx
   - Redesign Implementation
 updatedAt: '2025-03-20T18:49:04.612Z'
+status: published
 ---
 
 ## Case Study: Redesigning and Optimizing Buchhaltungsbutler’s WordPress Platform

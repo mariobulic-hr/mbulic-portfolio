@@ -13,6 +13,7 @@ technologies:
   - Prisma ORM
   - AI
 updatedAt: '2026-02-06T22:18:53.408Z'
+status: published
 ---
 
 **Strives.ai** is an AI-powered business planning platform that helps companies build data-driven strategies. The platform leverages a multi-agent AI system to automate and streamline complex business planning workflows through an intuitive dashboard interface.

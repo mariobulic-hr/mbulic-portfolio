@@ -1,6 +1,13 @@
 import homepageData from './homepage.json'
 import { readCollection, type MarkdownEntry } from './markdown'
 
+/**
+ * `draft` keeps an entry in the repo but off the site: it is excluded from the
+ * indexes, the sitemap, and `generateStaticParams`, so no route is built for it.
+ * Frontmatter may omit it — anything that is not the literal `draft` is published.
+ */
+export type Status = 'published' | 'draft'
+
 type ProjectFrontmatter = {
   title: string
   subtitle: string
@@ -11,6 +18,7 @@ type ProjectFrontmatter = {
   githubURL: string | null
   technologies: string[]
   updatedAt: string
+  status?: Status
 }
 
 type StoryFrontmatter = {
@@ -18,6 +26,7 @@ type StoryFrontmatter = {
   subtitle: string
   publishedDate: string
   updatedAt: string
+  status?: Status
 }
 
 /** Frontmatter fields are hoisted onto the entry, with the body kept as raw markdown. */
@@ -46,6 +55,16 @@ const flatten = <T>(entry: MarkdownEntry<T>) => ({
 const projects: Project[] = readCollection<ProjectFrontmatter>('projects').map(flatten)
 const stories: Story[] = readCollection<StoryFrontmatter>('stories').map(flatten)
 
+const isPublished = (entry: { status?: Status }) => entry.status !== 'draft'
+
+/**
+ * Drafts stay readable by direct URL in `pnpm dev` so a work-in-progress can be
+ * previewed, but a production build never resolves one: they are absent from
+ * `generateStaticParams`, so no page exists to request.
+ */
+const isVisible = (entry: { status?: Status }) =>
+  isPublished(entry) || process.env.NODE_ENV === 'development'
+
 // Newest first, matching the previous sort on the projects grid.
 const byStartDateDesc = (a: Project, b: Project) =>
   new Date(b.timeStart).getTime() - new Date(a.timeStart).getTime()
@@ -56,14 +75,14 @@ const byPublishedDateDesc = (a: Story, b: Story) =>
 export const getHomepage = (): Homepage => homepageData as Homepage
 
 export const getProjects = (limit?: number): Project[] => {
-  const sorted = [...projects].sort(byStartDateDesc)
+  const sorted = projects.filter(isPublished).sort(byStartDateDesc)
   return typeof limit === 'number' ? sorted.slice(0, limit) : sorted
 }
 
 export const getProjectBySlug = (slug: string): Project | undefined =>
-  projects.find((project) => project.slug === slug)
+  projects.filter(isVisible).find((project) => project.slug === slug)
 
-export const getStories = (): Story[] => [...stories].sort(byPublishedDateDesc)
+export const getStories = (): Story[] => stories.filter(isPublished).sort(byPublishedDateDesc)
 
 export const getStoryBySlug = (slug: string): Story | undefined =>
-  stories.find((story) => story.slug === slug)
+  stories.filter(isVisible).find((story) => story.slug === slug)

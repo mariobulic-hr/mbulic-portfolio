@@ -12,6 +12,7 @@ technologies:
   - REST API
   - Deployment
 updatedAt: '2025-03-20T15:52:56.109Z'
+status: published
 ---
 
 ### Introduction:
