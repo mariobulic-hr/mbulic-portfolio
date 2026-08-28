@@ -1,0 +1,152 @@
+.prose {
+    color: #fff;
+}
+
+.prose > :first-child {
+    margin-top: 0;
+}
+
+.prose :is(p, ul, ol, blockquote, table) {
+    max-width: 68ch;
+}
+
+.prose p {
+    margin: 0 0 1.5rem 0;
+}
+
+.prose :is(h2, h3) {
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* h4 subsections sit inside an h3 group, so they need less separation above. */
+.prose h4 {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: var(--primary-accent);
+}
+
+/* rehype-autolink-headings wraps heading text in an anchor; keep it looking like a heading. */
+.prose :is(h2, h3, h4) a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.prose :is(h2, h3, h4) a:hover {
+    color: var(--primary-accent);
+}
+
+.prose a {
+    color: var(--primary-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.prose a:hover {
+    color: var(--light-background);
+}
+
+.prose :is(ul, ol) {
+    padding-left: 1.5rem;
+    margin: 0 0 1.5rem 0;
+}
+
+.prose li {
+    margin-bottom: 0.5rem;
+}
+
+.prose li::marker {
+    color: var(--primary-accent);
+}
+
+.prose blockquote {
+    border-left: 4px solid var(--primary-accent);
+    padding-left: 1.25rem;
+    margin: 0 0 1.5rem 0;
+    font-style: italic;
+    color: var(--light-background);
+}
+
+.prose blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+.prose hr {
+    border: none;
+    border-top: 1px solid var(--dark-accent);
+    margin: 3rem 0;
+}
+
+.prose img {
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 1.5rem 0;
+}
+
+/* Inline code. Fenced blocks are handled by the rehype-pretty-code rules below. */
+.prose :not(pre) > code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background-color: var(--dark-accent);
+    padding: 0.15em 0.4em;
+    color: var(--primary-accent);
+}
+
+.prose pre {
+    overflow-x: auto;
+    padding: 1.25rem;
+    margin: 0 0 1.5rem 0;
+    background-color: var(--dark-accent) !important;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.prose pre code {
+    display: grid;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: none;
+    padding: 0;
+    counter-reset: line;
+}
+
+.prose pre code > :global([data-line]) {
+    padding: 0 0.5rem;
+}
+
+.prose :global([data-rehype-pretty-code-title]) {
+    background-color: var(--dark-accent);
+    color: var(--light-accent);
+    padding: 0.6rem 1.25rem;
+    font-size: 0.85rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    border-bottom: 1px solid var(--dark-background);
+}
+
+.prose :global([data-rehype-pretty-code-title]) + pre {
+    margin-top: 0;
+}
+
+/* GFM tables */
+.prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 1.5rem 0;
+    font-size: 0.95rem;
+    display: block;
+    overflow-x: auto;
+}
+
+.prose :is(th, td) {
+    text-align: left;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--dark-accent);
+}
+
+.prose th {
+    color: var(--primary-accent);
+    font-weight: 600;
+}
+
+.prose del {
+    color: var(--light-accent);
+}

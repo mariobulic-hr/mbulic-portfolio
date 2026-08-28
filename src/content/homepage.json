@@ -1,0 +1,16 @@
+{
+  "title": "I'm Mario. I build fast, well-made web and mobile products.",
+  "description": "Full-stack developer and founder of Šogun Enterprises, based in Split, Croatia. I take products from first sketch to production with Next.js, React Native, and TypeScript.",
+  "techStack": [
+    "TypeScript",
+    "React",
+    "Next.js",
+    "React Native",
+    "GraphQL",
+    "PostgreSQL",
+    "AWS",
+    "MedusaJS",
+    "WordPress",
+    "Docker"
+  ]
+}
