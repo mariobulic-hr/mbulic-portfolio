@@ -1,27 +1,6 @@
-import { withPayload } from '@payloadcms/next/withPayload'
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'placehold.co',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'mariobulic.com',
-        port: '3000',
-        pathname: '/media/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'res.cloudinary.com',
-        pathname: '/**',
-      },
-    ],
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60,
   },
@@ -52,6 +31,4 @@ const nextConfig = {
   },
 }
 
-export default withPayload(nextConfig, {
-  devBundleServerPackages: false,
-})
+export default nextConfig
