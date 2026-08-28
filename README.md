@@ -1,19 +1,45 @@
-# blank
+# mariobulic.com
 
-blank
+Personal portfolio site for Mario Bulic — a static Next.js App Router site.
 
-## Attributes
+Content lives in version-controlled JSON under [`src/content/`](src/content/) and is read at
+build time, so every content page is prerendered to static HTML. There is no CMS and no
+database.
 
-- **Database**: mongodb
-- **Storage Adapter**: localDisk
+## Development
 
-I want to write about this payload fix
-https://github.com/payloadcms/payload/issues/8463
-https://github.com/vercel/next.js/pull/68812
-https://github.com/upleveled/next-js-example-spring-2024-atvie/pull/11/files
+```bash
+pnpm install
+pnpm dev          # dev server
+pnpm build        # production build
+pnpm start        # serve the production build
+pnpm lint         # eslint
+```
 
+## Editing content
 
-# When installing payloadcms on prod check this thing
-1. Check .env NEXT_PUBLIC_URL is set to the right url
-2. Add a cloud provider for images at least set it up even if you don't have images or uploads, or disable uplaods in controller in that case otherwise payload with give errors accessing admin https://github.com/SyedMuzamilM/payload-cloudinary
-3. Adda default email provider for payload https://payloadcms.com/docs/email/overview
+Edit the JSON files directly, then rebuild:
+
+- `src/content/homepage.json` — hero title, description, tech stack
+- `src/content/projects.json` — project entries
+- `src/content/stories.json` — story/blog entries
+
+Rich text (`description` / `content`) uses the Lexical JSON shape rendered by
+[`RichTextRenderer`](<src/app/(frontend)/components/RichTextRenderer.tsx>). Supported node
+types: `paragraph`, `heading`, `list`, `listitem`, `quote`, `linebreak`, `text`.
+
+Adding a project or story means adding an object to the array — the routes, static params and
+sitemap all derive from the JSON automatically.
+
+## Environment
+
+Only one variable is needed at runtime, and only for the contact form:
+
+```
+NEXT_PUBLIC_URL=https://mariobulic.com
+RESEND_API_KEY=...
+```
+
+## Analytics
+
+Self-hosted Umami, loaded in the frontend layout. No cookies, no consent banner required.
