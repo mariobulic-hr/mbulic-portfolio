@@ -15,9 +15,14 @@ export default function Error({
 
   return (
     <div className="page-container container">
-      <h1>Something went wrong</h1>
-      <p>An unexpected error occurred. Please try again.</p>
-      <button onClick={() => reset()}>Try again</button>
+      <h1>Something broke on my side</h1>
+      <div className="centered-prose">
+        <p>
+          This one is on me, not on you. Reloading usually clears it. If it keeps happening, I would
+          genuinely like to know at <a href="mailto:hello@mariobulic.com">hello@mariobulic.com</a>.
+        </p>
+        <button onClick={() => reset()}>Try again</button>
+      </div>
     </div>
   )
 }

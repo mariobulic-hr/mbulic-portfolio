@@ -1,80 +1,114 @@
 .projectCard {
-    background-color: var(--dark-accent);
-    padding: 2rem 2rem 1rem;
-    border-radius: var(--border-radius);
-    transition: transform 0.3s ease;
-    cursor: pointer;
-    text-decoration: none;
     display: flex;
     flex-direction: column;
+    position: relative;
+    padding: 1.75rem;
+    background-color: var(--dark-accent);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--border-radius);
+    text-align: left;
+    text-decoration: none;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     will-change: transform;
+}
+
+/* Accent rule that sweeps across the top edge on hover. */
+.projectCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--primary-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .projectCard:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.32);
 }
 
-.projectImage {
-    height: 200px;
-    overflow: hidden;
+.projectCard:hover::before {
+    transform: scaleX(1);
 }
 
-.projectImage img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s;
-    will-change: transform;
+.projectCard:focus-visible {
+    outline: 2px solid var(--primary-accent);
+    outline-offset: 3px;
 }
 
-.projectCard:hover .projectImage img {
-    transform: scale(1.05);
-}
-
-.projectContent {
-    padding: 0 2rem;
-    margin-bottom: 1.5rem;
-}
-
-.projectContent h3 {
-    font-size: 1.2rem;
-    margin: 0 0 0.5rem 0;
-}
-
-.projectTitle {
-    margin-bottom: 0.5rem;
-}
-
-.projectSubtitle {
-    color: var(--light-background);
-    margin: 0 0 0.5rem 0;
+.projectMeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
 }
 
 .projectRole {
     color: var(--primary-accent);
-    margin: 0;
-    font-size: 0.9rem;
 }
 
-.projectTechnologies {
+.projectYears {
+    flex-shrink: 0;
+    color: var(--light-accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.projectTitle {
+    margin: 0 0 0.6rem;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    color: #fff;
+}
+
+.projectExcerpt {
+    margin: 0 0 1.5rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--light-accent);
+}
+
+.projectTech {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
+    gap: 0.4rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
 }
 
-.projectLinks {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: auto;
+.projectTechItem {
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--light-background);
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.projectTechMore {
+    color: var(--light-accent);
+    background: none;
 }
 
 .projectLink {
-    color: var(--primary-accent);
-    font-weight: 600;
-    text-decoration: none;
+    margin-top: auto;
+    align-self: flex-start;
     position: relative;
     padding-right: 1.5rem;
+    color: var(--primary-accent);
+    font-weight: 600;
+    font-size: 0.9rem;
 }
 
 .projectLink::after {
@@ -90,16 +124,19 @@
 
 @media (prefers-reduced-motion: reduce) {
     .projectCard,
-    .projectImage img,
+    .projectCard::before,
     .projectLink::after {
         transition: none;
     }
+
     .projectCard:hover {
         transform: none;
     }
-    .projectCard:hover .projectImage img {
-        transform: none;
+
+    .projectCard:hover::before {
+        transform: scaleX(1);
     }
+
     .projectCard:hover .projectLink::after {
         transform: none;
     }

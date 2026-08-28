@@ -34,6 +34,13 @@ const MobileNavigation = () => {
             Projects
           </Link>
           <Link
+            href="/stories"
+            className={pathname.startsWith('/stories') ? styles.active : ''}
+            onClick={closeDrawer}
+          >
+            Stories
+          </Link>
+          <Link
             href="/contact"
             className={pathname === '/contact' ? styles.active : ''}
             onClick={closeDrawer}
@@ -42,7 +49,7 @@ const MobileNavigation = () => {
           </Link>
           <div className={styles.socialLinks}>
             <Link
-              href="https://github.com/mariobulic"
+              href="https://github.com/mariobulic-hr"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit Github profile"

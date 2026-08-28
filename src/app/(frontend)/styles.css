@@ -91,7 +91,8 @@ button {
   border: none;
   border: 2px solid var(--primary-accent);
   background-color: var(--primary-accent);
-  color: #fff;
+  /* Dark text on the coral accent is 6.20:1 (AA). White would be 2.70:1. */
+  color: var(--dark-background);
   padding: 1rem 1.5rem;
   cursor: pointer;
   font-size: 1rem;
@@ -197,7 +198,7 @@ h6 {
 }
 
 .wrapper {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -215,7 +216,7 @@ h6 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  min-height: 100dvh;
   gap: 1rem;
 }
 
@@ -253,4 +254,30 @@ h6 {
   .loading-text {
     animation: none;
   }
+}
+
+/* Centered prose block for the status pages (404, error). */
+.centered-prose {
+  max-width: 60ch;
+  margin: 0 auto;
+  padding-bottom: 5rem;
+  text-align: center;
+}
+
+.centered-prose p {
+  margin: 0 0 1.25rem;
+}
+
+.centered-prose a {
+  color: var(--primary-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.centered-prose a:hover {
+  color: var(--light-background);
+}
+
+.centered-prose button {
+  margin: 1rem auto 0;
 }

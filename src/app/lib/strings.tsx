@@ -1,13 +1,12 @@
 const strings = {
   projects: {
-    homepageTitle: 'Interesting Projects',
+    homepageTitle: 'Selected work',
     pageTitle: 'Projects',
   },
   homepage: {
-    quote: 'Get in touch',
+    quote: 'Start a project',
     about: 'About me',
     hi: 'Hello',
-    scroll: 'Check my work',
   },
 }
 

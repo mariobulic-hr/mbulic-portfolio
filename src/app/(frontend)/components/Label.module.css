@@ -15,3 +15,20 @@
     font-weight: 300;
     font-family: var(--font-mona-sans);
 }
+.link {
+    color: var(--primary-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    word-break: break-word;
+    transition: color 0.2s ease;
+}
+
+.link:hover {
+    color: var(--light-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .link {
+        transition: none;
+    }
+}

@@ -1,10 +1,77 @@
-.thankYouContent{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+.thankYouContent {
+    max-width: 62ch;
+    margin: 0 auto;
+    padding-bottom: 5rem;
+    text-align: center;
 }
 
-.thankYouMessage{
-    margin-bottom: 4rem;
+.lead {
+    font-size: 1.2rem;
+    color: var(--primary-accent);
+    font-weight: 600;
+    margin: 0 0 1.5rem;
+}
+
+.thankYouContent p {
+    margin: 0 0 1.25rem;
+}
+
+/* Scoped to paragraphs so it cannot restyle the action buttons below. */
+.thankYouContent p a {
+    color: var(--primary-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.thankYouContent p a:hover {
+    color: var(--light-background);
+}
+
+.thankYouActions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+
+    @media (max-width: 480px) {
+        flex-direction: column;
+    }
+}
+
+.primaryAction,
+.secondaryAction {
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.primaryAction {
+    background-color: var(--primary-accent);
+    /* Dark text on coral is 6.20:1 (AA); white is only 2.70:1. */
+    color: var(--dark-background);
+    border: 2px solid var(--primary-accent);
+}
+
+.primaryAction:hover {
+    background-color: transparent;
+    color: var(--primary-accent);
+}
+
+.secondaryAction {
+    background-color: transparent;
+    color: #fff;
+    border: 2px solid var(--light-accent);
+}
+
+.secondaryAction:hover {
+    border-color: var(--primary-accent);
+    color: var(--primary-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .primaryAction,
+    .secondaryAction {
+        transition: none;
+    }
 }

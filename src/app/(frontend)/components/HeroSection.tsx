@@ -3,7 +3,7 @@ import Link from 'next/link'
 import strings from '@/app/lib/strings'
 import DotAccent from './DotAccent'
 import styles from './HeroSection.module.css'
-import { Homepage } from '@/payload-types'
+import type { Homepage } from '@/content'
 
 const HeroSection = ({ homepageData }: { homepageData: Homepage }) => {
   return (
@@ -39,14 +39,14 @@ const HeroSection = ({ homepageData }: { homepageData: Homepage }) => {
             <Link href="/stories/introduction" className={styles.heroSectionLinkSecondary}>
               {strings.homepage.about}
             </Link>
-            <a
-              href="/MarioBulicResume.pdf"
-              download="MarioBulicResume.pdf"
-              className={`${styles.heroSectionLinkSecondary} ${styles.heroSectionLink}`}
-            >
-              My Resume
-            </a>
           </div>
+          <p className={styles.heroSectionAside}>
+            Or{' '}
+            <a href="/MarioBulicResume.pdf" download="MarioBulicResume.pdf">
+              download my resume
+            </a>
+            .
+          </p>
         </div>
       </div>
     </div>

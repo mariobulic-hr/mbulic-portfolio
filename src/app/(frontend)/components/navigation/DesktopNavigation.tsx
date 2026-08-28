@@ -14,6 +14,9 @@ const DesktopNavigation = () => {
         <Link href="/projects">Projects</Link>
       </li>
       <li className={styles.navigationItem}>
+        <Link href="/stories">Stories</Link>
+      </li>
+      <li className={styles.navigationItem}>
         <Link href="/contact">Contact</Link>
       </li>
       <li className={styles.navigationItem}>
