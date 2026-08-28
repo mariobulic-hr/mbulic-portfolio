@@ -1,39 +1,27 @@
-import { getPayload } from 'payload'
-import config from '@/payload.config'
+import type { Metadata } from 'next'
 import HeroSection from './components/HeroSection'
-import ScrollArrow from './components/ScrollArrow'
 import { Projects } from './components/Projects'
+import { getHomepage } from '@/content'
+import { siteConfig } from '@/app/lib/site'
 
-// This makes the page static
-export const revalidate = 3600 // Revalidate every hour
-
-async function getHomepageData() {
-  const payload = await getPayload({ config })
-  const homepageData = await payload
-    .findGlobal({
-      slug: 'homepage',
-    })
-    .catch(() => null)
-
-  return homepageData
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: siteConfig.title,
+    description: siteConfig.description,
+    url: siteConfig.url,
+    type: 'website',
+  },
 }
 
-export default async function Home() {
-  const homepageData = await getHomepageData()
-
-  if (!homepageData) {
-    return (
-      <div className="container">
-        <h1>Error loading homepage data</h1>
-        <p>Please try again later.</p>
-      </div>
-    )
-  }
+export default function Home() {
+  const homepageData = getHomepage()
 
   return (
     <>
       <HeroSection homepageData={homepageData} />
-      <ScrollArrow />
       <Projects isHomePage={true} />
     </>
   )

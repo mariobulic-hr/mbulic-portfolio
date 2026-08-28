@@ -7,6 +7,7 @@
 
 .storyHeader h1{
     margin: 0 0 0.5rem 0;
+    text-align: left;
 }
 
 .storyHeaderMeta {
@@ -18,8 +19,63 @@
     font-size: 1rem;
     font-weight: 600;
     color: var(--primary-accent);
+    padding-bottom: 1rem;
+
+    @media (max-width: 600px) {
+        flex-direction: column;
+    }
+}
+
+.storyHeaderDates {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: baseline;
+    white-space: nowrap;
+}
+
+.storyMetaDivider {
+    color: var(--light-accent);
 }
 
 .storyContent{
     padding: 2rem;
+}
+
+/* Long-form reading measure. Applied to the rendered rich text, not the header. */
+.storyContent :is(p, ul, ol, blockquote) {
+    max-width: 68ch;
+}
+
+.storyContent p {
+    margin: 0 0 1.5rem 0;
+}
+
+.storyContent :is(h2, h3, h4) {
+    margin-top: 3rem;
+}
+
+.storyContent :is(h2, h3, h4):first-child {
+    margin-top: 0;
+}
+
+.storyContent a {
+    color: var(--primary-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.storyContent a:hover {
+    color: var(--light-background);
+}
+
+.storyContent li {
+    margin-bottom: 0.5rem;
+}
+
+.storyContent code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background-color: var(--dark-accent);
+    padding: 0.15em 0.4em;
 }

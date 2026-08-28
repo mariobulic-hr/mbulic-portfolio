@@ -1,43 +1,12 @@
-import { getPayload } from 'payload'
-import config from '@/payload.config'
 import styles from './Projects.module.css'
 import strings from '@/app/lib/strings'
 import Card from './Card'
+import { getProjects } from '@/content'
 
-export interface Project {
-  id: string
-  title: string
-  subtitle: string
-  role: string
-  slug: string
-  timeStart: string
-  timeEnd: string
-}
+export function Projects({ isHomePage }: { isHomePage: boolean }) {
+  const projects = getProjects(isHomePage ? 6 : 10)
 
-const sortProjects = (projects: Project[]) => {
-  return [...projects].sort((a, b) => {
-    const dateA = new Date(a.timeStart)
-    const dateB = new Date(b.timeStart)
-    return dateB.getTime() - dateA.getTime()
-  })
-}
-
-async function getProjects(isHomePage: boolean) {
-  const payload = await getPayload({ config })
-  const { docs: projects } = await payload
-    .find({
-      collection: 'projects',
-      limit: isHomePage ? 6 : 10,
-    })
-    .catch(() => ({ docs: [] }))
-
-  return projects
-}
-
-export async function Projects({ isHomePage }: { isHomePage: boolean }) {
-  const projects = await getProjects(isHomePage)
-
-  if (!projects || projects.length === 0) {
+  if (projects.length === 0) {
     return null
   }
 
@@ -49,7 +18,7 @@ export async function Projects({ isHomePage }: { isHomePage: boolean }) {
         <h1>{strings.projects.pageTitle}</h1>
       )}
       <div className={styles.projectsGrid}>
-        <Card projects={sortProjects(projects as Project[])} />
+        <Card projects={projects} />
       </div>
     </div>
   )

@@ -1,10 +1,12 @@
-import config from '@/payload.config'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getPayload } from 'payload'
 import Label from '../../components/Label'
-import { formatDateToMonthYear } from '@/app/lib/utils'
-import RichTextRenderer from '../../components/RichTextRenderer'
+import { excerptFromMarkdown, formatDateToMonthYear } from '@/app/lib/utils'
+import MarkdownContent from '../../components/MarkdownContent'
 import styles from './page.module.css'
+import { getProjectBySlug, getProjects } from '@/content'
+import { JsonLd, breadcrumbSchema, creativeWorkSchema } from '@/app/lib/structured-data'
+import { absoluteUrl } from '@/app/lib/site'
 
 type PageProps = {
   params: Promise<{
@@ -12,50 +14,89 @@ type PageProps = {
   }>
 }
 
-export const revalidate = 3600
+export function generateStaticParams() {
+  return getProjects().map((project) => ({ slug: project.slug }))
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params
+  const project = getProjectBySlug(slug)
+
+  if (!project) {
+    return { title: 'Project not found' }
+  }
+
+  const description = excerptFromMarkdown(
+    project.markdown,
+    `${project.title}. ${project.role}. Built with ${project.technologies.join(', ')}.`,
+  )
+  const url = absoluteUrl(`/projects/${project.slug}`)
+
+  return {
+    title: project.title,
+    description,
+    keywords: [...project.technologies],
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
+    openGraph: {
+      title: `${project.title} | Mario Bulic`,
+      description,
+      url,
+      type: 'article',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.title} | Mario Bulic`,
+      description,
+    },
+  }
+}
 
 const ProjectDetailsPage = async ({ params }: PageProps) => {
   const { slug } = await params
-
-  const payloadConfig = await config
-  const payload = await getPayload({ config: payloadConfig })
-
-  const project = await payload
-    .find({
-      collection: 'projects',
-      where: {
-        slug: {
-          equals: slug,
-        },
-      },
-      limit: 1,
-    })
-    .then((response) => response.docs[0])
+  const project = getProjectBySlug(slug)
 
   if (!project) {
     notFound()
   }
 
+  const description = excerptFromMarkdown(project.markdown, `${project.title}. ${project.role}.`)
+
   return (
-    <div className="page-container container">
+    <article className="page-container container">
+      <header className={styles.projectHeader}>
+        <h1>{project.title}</h1>
+        <p className={styles.projectHeaderSubtitle}>{project.subtitle}</p>
+      </header>
+
       <div className={`${styles.projectContainer}`}>
         <div className={styles.projectSidebar}>
-          <Label label="Project" text={project.title} />
-          <Label label="Status" text={project.subtitle} />
           <Label label="Role" text={project.role} />
-          {project.projectURL && <Label label="Project URL" text={project.projectURL} />}
+          {project.projectURL && (
+            <Label label="Project URL" text={project.projectURL} href={project.projectURL} />
+          )}
+          {project.githubURL && (
+            <Label label="Source" text={project.githubURL} href={project.githubURL} />
+          )}
           <Label label="Start date" text={formatDateToMonthYear(project.timeStart)} />
           <Label label="End date" text={formatDateToMonthYear(project.timeEnd)} />
-          <Label
-            label="Tech stack"
-            text={project.projectTechnologies.map((technology) => technology.technology).join(', ')}
-          />
+          <Label label="Tech stack" text={project.technologies.join(', ')} />
         </div>
         <div className={styles.projectContent}>
-          <RichTextRenderer content={project.description} />
+          <MarkdownContent markdown={project.markdown} />
         </div>
       </div>
-    </div>
+
+      <JsonLd data={creativeWorkSchema(project, description)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Projects', path: '/projects' },
+          { name: project.title, path: `/projects/${project.slug}` },
+        ])}
+      />
+    </article>
   )
 }
 

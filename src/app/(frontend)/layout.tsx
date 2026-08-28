@@ -1,11 +1,13 @@
-import { PostHogProvider } from '@/app/lib/providers'
 import './styles.css'
 import { MobileMenuProvider } from './context/Context'
 import { Metadata } from 'next'
+import Script from 'next/script'
 import { Mona_Sans } from 'next/font/google'
 import Navigation from './components/navigation/Navigation'
 import Footer from './components/Footer'
 import PageTransition from './components/PageTransition'
+import { siteConfig } from '@/app/lib/site'
+import { JsonLd, personSchema, websiteSchema } from '@/app/lib/structured-data'
 
 const monaSans = Mona_Sans({
   subsets: ['latin'],
@@ -14,38 +16,58 @@ const monaSans = Mona_Sans({
   variable: '--font-mona-sans',
 })
 
-const baseUrl = process.env.NEXT_PUBLIC_URL || 'https://mariobulic.com'
-
 export const metadata: Metadata = {
   title: {
-    default: 'Mario Bulic - Software Developer',
-    template: '%s | Mario Bulic',
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
   },
-  description:
-    'Experienced software developer specializing in React, Next.js, and full-stack web development. Building modern, performant web applications.',
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  keywords: [
+    'Mario Bulic',
+    'full-stack developer',
+    'Next.js developer',
+    'React developer',
+    'React Native developer',
+    'TypeScript',
+    'freelance developer Croatia',
+    'web developer Split',
+  ],
   icons: {
     icon: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
   },
   manifest: '/site.webmanifest',
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL(siteConfig.url),
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
-    title: 'Mario Bulic - Software Developer',
-    description:
-      'Experienced software developer specializing in React, Next.js, and full-stack web development.',
-    url: baseUrl,
-    siteName: 'Mario Bulic',
-    locale: 'en_US',
+    title: siteConfig.title,
+    description: siteConfig.description,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    locale: siteConfig.locale,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mario Bulic - Software Developer',
-    description:
-      'Experienced software developer specializing in React, Next.js, and full-stack web development.',
+    title: siteConfig.title,
+    description: siteConfig.description,
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
 }
 
@@ -53,15 +75,20 @@ export default function FrontendLayout({ children }: { children: React.ReactNode
   return (
     <html lang="en" className={monaSans.variable}>
       <body suppressHydrationWarning>
-        <PostHogProvider>
-          <MobileMenuProvider>
-            <Navigation />
-            <main className="wrapper">
-              <PageTransition>{children}</PageTransition>
-            </main>
-            <Footer />
-          </MobileMenuProvider>
-        </PostHogProvider>
+        <MobileMenuProvider>
+          <Navigation />
+          <main className="wrapper">
+            <PageTransition>{children}</PageTransition>
+          </main>
+          <Footer />
+        </MobileMenuProvider>
+        <JsonLd data={personSchema()} />
+        <JsonLd data={websiteSchema()} />
+        <Script
+          defer
+          src="https://analytics.shogun.enterprises/script.js"
+          data-website-id="db1094d7-456f-4016-8eaa-f00ae7424280"
+        />
       </body>
     </html>
   )

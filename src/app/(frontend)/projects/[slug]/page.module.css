@@ -1,3 +1,19 @@
+.projectHeader {
+  margin-bottom: 2rem;
+}
+
+/* Overrides the centered .page-container h1 rule for the article layout. */
+.projectHeader h1 {
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+
+.projectHeaderSubtitle {
+  margin: 0;
+  color: var(--primary-accent);
+  font-weight: 600;
+}
+
 .projectContainer {
   display: flex;
   flex-direction: row;

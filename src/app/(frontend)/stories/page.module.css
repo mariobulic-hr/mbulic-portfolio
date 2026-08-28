@@ -1,0 +1,103 @@
+.storiesIntro {
+    max-width: 65ch;
+    margin: 0 auto 4rem;
+    text-align: center;
+    color: var(--light-background);
+}
+
+.storiesList {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 0 4rem;
+    list-style: none;
+}
+
+.storyItem {
+    display: block;
+}
+
+.storyCard {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--dark-accent);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    transition: transform 0.3s ease;
+    will-change: transform;
+}
+
+.storyCard:hover {
+    transform: translateY(-5px);
+}
+
+.storyCard h2 {
+    font-size: 1.5rem;
+    margin: 0 0 0.75rem 0;
+}
+
+.storyMeta {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: baseline;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-accent);
+    margin-bottom: 1rem;
+}
+
+.storyMetaDivider {
+    color: var(--light-accent);
+}
+
+.storyExcerpt {
+    color: var(--light-background);
+    margin: 0 0 1.5rem 0;
+    max-width: 65ch;
+}
+
+.storyReadMore {
+    color: var(--primary-accent);
+    font-weight: 600;
+    position: relative;
+    padding-right: 1.5rem;
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.storyReadMore::after {
+    content: '\2192';
+    position: absolute;
+    right: 0;
+    transition: transform 0.3s ease;
+}
+
+.storyCard:hover .storyReadMore::after {
+    transform: translateX(5px);
+}
+
+.storiesEmpty {
+    max-width: 65ch;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+    text-align: center;
+    background-color: var(--dark-accent);
+    color: var(--light-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .storyCard,
+    .storyReadMore::after {
+        transition: none;
+    }
+    .storyCard:hover {
+        transform: none;
+    }
+    .storyCard:hover .storyReadMore::after {
+        transform: none;
+    }
+}
