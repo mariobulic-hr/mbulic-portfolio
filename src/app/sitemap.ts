@@ -1,36 +1,29 @@
 import type { MetadataRoute } from 'next'
-import { getPayload } from 'payload'
-import config from '@/payload.config'
+import { getProjects, getStories } from '@/content'
+import { siteConfig } from '@/app/lib/site'
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_URL || 'https://mariobulic.com'
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = siteConfig.url
+  const stories = getStories()
 
-  const payloadConfig = await config
-  const payload = await getPayload({ config: payloadConfig })
-
-  const projects = await payload.find({
-    collection: 'projects',
-    limit: 100,
-  })
-
-  const stories = await payload.find({
-    collection: 'stories',
-    limit: 100,
-  })
-
-  const projectUrls: MetadataRoute.Sitemap = projects.docs.map((project) => ({
+  const projectUrls: MetadataRoute.Sitemap = getProjects().map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
     lastModified: new Date(project.updatedAt),
     changeFrequency: 'monthly',
     priority: 0.7,
   }))
 
-  const storyUrls: MetadataRoute.Sitemap = stories.docs.map((story) => ({
+  const storyUrls: MetadataRoute.Sitemap = stories.map((story) => ({
     url: `${baseUrl}/stories/${story.slug}`,
     lastModified: new Date(story.updatedAt),
     changeFrequency: 'monthly',
-    priority: 0.6,
+    priority: 0.7,
   }))
+
+  // The stories index changes whenever the newest story does.
+  const storiesIndexLastModified = stories.length
+    ? new Date(stories[0].updatedAt)
+    : new Date()
 
   return [
     {
@@ -47,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/stories`,
-      lastModified: new Date(),
+      lastModified: storiesIndexLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
     },

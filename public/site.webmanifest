@@ -1,9 +1,21 @@
 {
-  "name": "Mario Bulic",
-  "short_name": "MB",
-  "description": "Seasoned React developer",
+  "name": "Mario Bulic - Software Developer",
+  "short_name": "Mario Bulic",
+  "description": "Full-stack developer in Split, Croatia. Building web and mobile products with Next.js, React Native, and TypeScript.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000"
+  "background_color": "#121f28",
+  "theme_color": "#ff715b",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

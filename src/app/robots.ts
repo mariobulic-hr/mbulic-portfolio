@@ -1,14 +1,16 @@
 import type { MetadataRoute } from 'next'
+import { siteConfig } from '@/app/lib/site'
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_URL || 'https://mariobulic.com'
+  const baseUrl = siteConfig.url
 
   return {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin/', '/api/'],
+      disallow: ['/api/', '/thank-you'],
     },
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   }
 }
