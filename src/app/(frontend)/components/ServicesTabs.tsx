@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import Link from 'next/link'
 import strings from '@/app/lib/strings'
+import { siteConfig, whatsappUrl } from '@/app/lib/site'
 import styles from './Services.module.css'
 import type { Service } from '@/content'
 
@@ -117,13 +118,26 @@ export default function ServicesTabs({ services }: { services: Service[] }) {
               <p className={styles.panelForWho}>{service.forWho}</p>
               <p className={styles.panelDeliverable}>{service.deliverable}</p>
               <p className={styles.panelEngagement}>{service.engagement}</p>
-              <Link
-                href="/contact"
-                className={styles.panelCta}
-                tabIndex={selected ? 0 : -1}
-              >
-                {strings.services.cta}
-              </Link>
+              <div className={styles.panelActions}>
+                <Link
+                  href="/contact"
+                  className={styles.panelCta}
+                  tabIndex={selected ? 0 : -1}
+                >
+                  {strings.services.cta}
+                </Link>
+                {siteConfig.contact.whatsapp && (
+                  <a
+                    href={whatsappUrl(siteConfig.contact.whatsapp)}
+                    className={styles.panelWhatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={selected ? 0 : -1}
+                  >
+                    {strings.services.whatsapp}
+                  </a>
+                )}
+              </div>
             </article>
           )
         })}

@@ -3,7 +3,8 @@
 import { useMobileMenu } from '../../context/Context'
 import styles from './MobileNavigation.module.css'
 import Link from 'next/link'
-import { GithubLogo, LinktreeLogo, LinkedinLogo } from '@phosphor-icons/react'
+import { GithubLogo, LinktreeLogo, LinkedinLogo, WhatsappLogo } from '@phosphor-icons/react'
+import { siteConfig, whatsappUrl } from '@/app/lib/site'
 import { usePathname } from 'next/navigation'
 
 const MobileNavigation = () => {
@@ -48,6 +49,16 @@ const MobileNavigation = () => {
             Contact
           </Link>
           <div className={styles.socialLinks}>
+            {siteConfig.contact.whatsapp && (
+              <Link
+                href={whatsappUrl(siteConfig.contact.whatsapp)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Message me on WhatsApp"
+              >
+                <WhatsappLogo size={32} />
+              </Link>
+            )}
             <Link
               href="https://github.com/mariobulic-hr"
               target="_blank"

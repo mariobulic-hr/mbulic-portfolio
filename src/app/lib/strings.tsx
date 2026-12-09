@@ -13,6 +13,7 @@ const strings = {
     intro:
       'Four ways to work together. Every enquiry gets a scoped estimate within two working days, so you know what it would take before you commit to anything.',
     cta: 'Tell me about your project',
+    whatsapp: 'or message me on WhatsApp',
   },
   contact: {
     directTitle: 'Prefer something quicker?',
