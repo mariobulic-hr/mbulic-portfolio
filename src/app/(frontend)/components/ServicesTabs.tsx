@@ -2,17 +2,12 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import Link from 'next/link'
-import { Rocket, DeviceMobile, Lifebuoy, Handshake, type Icon } from '@phosphor-icons/react'
 import strings from '@/app/lib/strings'
 import styles from './Services.module.css'
-import type { Service, ServiceIcon } from '@/content'
+import type { Service } from '@/content'
 
-const ICONS: Record<ServiceIcon, Icon> = {
-  rocket: Rocket,
-  'device-mobile': DeviceMobile,
-  lifebuoy: Lifebuoy,
-  handshake: Handshake,
-}
+/** "01".."99": the tab list and the panels share the same numbering. */
+const number = (index: number) => String(index + 1).padStart(2, '0')
 
 /**
  * Desktop: a tab list on the left and one panel on the right; panels are
@@ -74,7 +69,6 @@ export default function ServicesTabs({ services }: { services: Service[] }) {
     <div className={styles.tabs}>
       <div className={styles.tabList} role="tablist" aria-orientation="vertical">
         {services.map((service, index) => {
-          const ServiceIcon = ICONS[service.icon]
           const selected = index === active
           return (
             <button
@@ -92,7 +86,9 @@ export default function ServicesTabs({ services }: { services: Service[] }) {
               onClick={() => select(index, false)}
               onKeyDown={(event) => onTabKeyDown(event, index)}
             >
-              <ServiceIcon className={styles.tabIcon} size={28} weight="light" aria-hidden="true" />
+              <span className={styles.tabNumber} aria-hidden="true">
+                {number(index)}
+              </span>
               <span className={styles.tabText}>
                 <span className={styles.tabTitle}>{service.title}</span>
                 <span className={styles.tabForWho}>{service.forWho}</span>
@@ -104,7 +100,6 @@ export default function ServicesTabs({ services }: { services: Service[] }) {
 
       <div className={styles.track} ref={trackRef}>
         {services.map((service, index) => {
-          const ServiceIcon = ICONS[service.icon]
           const selected = index === active
           return (
             <article
@@ -115,12 +110,9 @@ export default function ServicesTabs({ services }: { services: Service[] }) {
               aria-hidden={!selected}
               className={`${styles.panel} ${selected ? styles.panelActive : ''}`}
             >
-              <ServiceIcon
-                className={styles.panelIcon}
-                size={40}
-                weight="light"
-                aria-hidden="true"
-              />
+              <span className={styles.panelNumber} aria-hidden="true">
+                {number(index)}
+              </span>
               <h3 className={styles.panelTitle}>{service.title}</h3>
               <p className={styles.panelForWho}>{service.forWho}</p>
               <p className={styles.panelDeliverable}>{service.deliverable}</p>
