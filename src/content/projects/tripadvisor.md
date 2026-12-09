@@ -1,6 +1,7 @@
 ---
 title: Tripadvisor
-subtitle: Full Time Contractor
+subtitle: Agency contract via Pseudocode, Split
+engagement: agency
 role: Frontend Engineer
 timeStart: '2021-01-08T12:00:00.000Z'
 timeEnd: '2025-03-07T12:00:00.000Z'

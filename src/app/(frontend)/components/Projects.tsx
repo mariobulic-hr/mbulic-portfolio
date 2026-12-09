@@ -1,10 +1,10 @@
 import styles from './Projects.module.css'
 import strings from '@/app/lib/strings'
 import Card from './Card'
-import { getProjects } from '@/content'
+import { getFeaturedProjects, getProjects } from '@/content'
 
 export function Projects({ isHomePage }: { isHomePage: boolean }) {
-  const projects = getProjects(isHomePage ? 6 : 10)
+  const projects = isHomePage ? getFeaturedProjects(6) : getProjects()
 
   if (projects.length === 0) {
     return null

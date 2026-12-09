@@ -1,6 +1,7 @@
 ---
 title: Buchhaltungsbutler
 subtitle: Dedicated Wordpress Developer
+engagement: direct
 role: WordPress Developer
 timeStart: '2020-02-01T12:00:00.000Z'
 timeEnd: '2020-12-10T12:00:00.000Z'

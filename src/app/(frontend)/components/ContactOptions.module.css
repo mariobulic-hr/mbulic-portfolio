@@ -1,0 +1,66 @@
+.contactOptions {
+    max-width: 720px;
+    margin: 0 auto 3rem;
+    padding: 1.5rem 1.75rem;
+    background-color: var(--dark-accent);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 2px solid var(--primary-accent);
+    text-align: left;
+}
+
+.contactOptionsTitle {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.contactOptionsIntro {
+    margin: 0 0 1.25rem;
+    font-size: 0.92rem;
+    color: var(--light-accent);
+}
+
+.contactOptionsList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contactOption {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--primary-accent);
+    color: var(--primary-accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.contactOption:hover,
+.contactOption:focus-visible {
+    background-color: var(--primary-accent);
+    /* Dark text on coral is 6.20:1 (AA); white is only 2.70:1. */
+    color: var(--dark-background);
+}
+
+.contactOption:focus-visible {
+    outline: 2px solid var(--primary-accent);
+    outline-offset: 3px;
+}
+
+.contactOptionValue {
+    font-weight: 400;
+    opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contactOption {
+        transition: none;
+    }
+}

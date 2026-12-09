@@ -1,6 +1,7 @@
 ---
 title: Devot
-subtitle: Full Time Contractor
+subtitle: 'Agency contract via Devot, Zagreb, for Teladoc'
+engagement: agency
 role: Frontend Developer
 timeStart: '2020-12-10T12:00:00.000Z'
 timeEnd: '2021-08-01T12:00:00.000Z'

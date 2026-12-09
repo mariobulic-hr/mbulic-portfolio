@@ -1,0 +1,79 @@
+.servicesSection {
+    width: 100%;
+    text-align: center;
+}
+
+.servicesSection h2 {
+    margin-bottom: 0.75rem;
+}
+
+.servicesIntro {
+    max-width: 60ch;
+    margin: 0 auto 2.5rem;
+    color: var(--light-accent);
+}
+
+.servicesGrid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.serviceCard {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem;
+    background-color: var(--dark-accent);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 2px solid var(--primary-accent);
+    text-align: left;
+}
+
+.serviceTitle {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    color: #fff;
+}
+
+.serviceForWho {
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--light-accent);
+}
+
+.serviceDeliverable {
+    margin: 0 0 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--light-background);
+}
+
+.serviceEngagement {
+    margin: auto 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--primary-accent);
+}
+
+.servicesCta {
+    margin: 2.5rem 0 0;
+}
+
+.servicesCtaLink {
+    display: inline-block;
+    background-color: var(--primary-accent);
+    /* Dark text on coral is 6.20:1 (AA); white is only 2.70:1. */
+    color: var(--dark-background);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+}

@@ -8,9 +8,17 @@ import { readCollection, type MarkdownEntry } from './markdown'
  */
 export type Status = 'published' | 'draft'
 
+/**
+ * How the work was contracted. `direct` is a client who commissioned the work
+ * from Mario / Šogun; `agency` is embedded work for an end client through an
+ * agency. Omitted means `direct`.
+ */
+export type Engagement = 'direct' | 'agency'
+
 type ProjectFrontmatter = {
   title: string
   subtitle: string
+  engagement?: Engagement
   role: string
   timeStart: string
   timeEnd: string
@@ -40,10 +48,19 @@ export type Story = StoryFrontmatter & {
   markdown: string
 }
 
+export type Service = {
+  title: string
+  forWho: string
+  deliverable: string
+  engagement: string
+}
+
 export type Homepage = {
   title: string
   description: string
+  company: string
   techStack: string[]
+  services: Service[]
 }
 
 const flatten = <T>(entry: MarkdownEntry<T>) => ({
@@ -77,6 +94,17 @@ export const getHomepage = (): Homepage => homepageData as Homepage
 export const getProjects = (limit?: number): Project[] => {
   const sorted = projects.filter(isPublished).sort(byStartDateDesc)
   return typeof limit === 'number' ? sorted.slice(0, limit) : sorted
+}
+
+export const isAgencyWork = (project: Project) => project.engagement === 'agency'
+
+/**
+ * Homepage order: direct client work first (what a prospective client is
+ * buying), agency engagements after it, each group newest first.
+ */
+export const getFeaturedProjects = (limit: number): Project[] => {
+  const all = getProjects()
+  return [...all.filter((p) => !isAgencyWork(p)), ...all.filter(isAgencyWork)].slice(0, limit)
 }
 
 export const getProjectBySlug = (slug: string): Project | undefined =>

@@ -1,6 +1,7 @@
 {
-  "title": "I'm Mario. I build fast, well-made web and mobile products.",
-  "description": "Full-stack developer and founder of Šogun Enterprises, based in Split, Croatia. I take products from first sketch to production with Next.js, React Native, and TypeScript.",
+  "title": "I'm Mario. I build web and mobile products for founders and agencies.",
+  "description": "Full-stack developer in Split, Croatia, working through my company Šogun Enterprises. I take a product from first sketch to production with Next.js, React Native and TypeScript, and I keep it running afterwards.",
+  "company": "Work is delivered through Šogun Enterprises d.o.o., an EU-registered company in Split, Croatia. Invoices in EUR, contracts in English or Croatian.",
   "techStack": [
     "TypeScript",
     "React",
@@ -12,5 +13,31 @@
     "MedusaJS",
     "WordPress",
     "Docker"
+  ],
+  "services": [
+    {
+      "title": "MVP and product build",
+      "forWho": "Founders and small teams who need a first version in front of users.",
+      "deliverable": "A production web app on Next.js, TypeScript and Supabase: auth, payments, admin, hosting and monitoring included.",
+      "engagement": "Fixed scope and price, typically 4–8 weeks."
+    },
+    {
+      "title": "Mobile apps",
+      "forWho": "Products that need to live on iOS and Android without two codebases.",
+      "deliverable": "An Expo / React Native app sharing types and API with your web product, published to both stores.",
+      "engagement": "Fixed scope, or added to an existing web build."
+    },
+    {
+      "title": "WordPress rescue and migration",
+      "forWho": "Businesses and agencies with a slow, hacked or unmaintainable WordPress site.",
+      "deliverable": "Cleanup, hardening and hosting on a monitored server, or a planned move to a modern stack when WordPress is the wrong tool.",
+      "engagement": "Short fixed-price audit first, then a quote for the work."
+    },
+    {
+      "title": "Retainer for agencies",
+      "forWho": "Agencies that need a senior developer they can hand client work to, white-label.",
+      "deliverable": "Frontend, full-stack and infrastructure work across your client sites and apps, with your tools and your process.",
+      "engagement": "Monthly retainer, minimum two days a week."
+    }
   ]
 }
