@@ -11,9 +11,9 @@ export type Status = 'published' | 'draft'
 /**
  * How the work was contracted. `direct` is a client who commissioned the work
  * from Mario / Šogun; `agency` is embedded work for an end client through an
- * agency. Omitted means `direct`.
+ * agency; `own` is a product Mario built for himself. Omitted means `direct`.
  */
-export type Engagement = 'direct' | 'agency'
+export type Engagement = 'direct' | 'agency' | 'own'
 
 type ProjectFrontmatter = {
   title: string
@@ -97,6 +97,17 @@ export const getProjects = (limit?: number): Project[] => {
 }
 
 export const isAgencyWork = (project: Project) => project.engagement === 'agency'
+
+export const engagementLabel = (project: Project): string => {
+  switch (project.engagement) {
+    case 'agency':
+      return 'Agency contract'
+    case 'own':
+      return 'Own product'
+    default:
+      return 'Client work'
+  }
+}
 
 /**
  * Homepage order: direct client work first (what a prospective client is
