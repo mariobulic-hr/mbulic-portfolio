@@ -19,25 +19,29 @@
       "title": "MVP and product build",
       "forWho": "Founders and small teams who need a first version in front of users.",
       "deliverable": "A production web app on Next.js, TypeScript and Supabase: auth, payments, admin, hosting and monitoring included.",
-      "engagement": "Fixed scope and price, typically 4–8 weeks."
+      "engagement": "Fixed scope and price, typically 4–8 weeks.",
+      "icon": "rocket"
     },
     {
       "title": "Mobile apps",
       "forWho": "Products that need to live on iOS and Android without two codebases.",
       "deliverable": "An Expo / React Native app sharing types and API with your web product, published to both stores.",
-      "engagement": "Fixed scope, or added to an existing web build."
+      "engagement": "Fixed scope, or added to an existing web build.",
+      "icon": "device-mobile"
     },
     {
       "title": "WordPress rescue and migration",
       "forWho": "Businesses and agencies with a slow, hacked or unmaintainable WordPress site.",
       "deliverable": "Cleanup, hardening and hosting on a monitored server, or a planned move to a modern stack when WordPress is the wrong tool.",
-      "engagement": "Short fixed-price audit first, then a quote for the work."
+      "engagement": "Short fixed-price audit first, then a quote for the work.",
+      "icon": "lifebuoy"
     },
     {
       "title": "Retainer for agencies",
       "forWho": "Agencies that need a senior developer they can hand client work to, white-label.",
       "deliverable": "Frontend, full-stack and infrastructure work across your client sites and apps, with your tools and your process.",
-      "engagement": "Monthly retainer, minimum two days a week."
+      "engagement": "Monthly retainer, minimum two days a week.",
+      "icon": "handshake"
     }
   ]
 }

@@ -14,7 +14,7 @@ technologies:
   - Docker
   - nginx
 updatedAt: '2026-12-09T17:00:00.000Z'
-status: draft
+status: published
 ---
 
 <!-- Review before publishing. A story about building this (why no framework, why a PWA,

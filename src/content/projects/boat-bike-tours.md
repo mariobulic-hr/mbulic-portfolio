@@ -12,7 +12,7 @@ technologies:
   - JavaScript
   - AWS Lightsail
 updatedAt: '2026-12-09T17:00:00.000Z'
-status: draft
+status: published
 ---
 
 <!-- Dates are year-level. The API integration's purpose and the main booking platform are not

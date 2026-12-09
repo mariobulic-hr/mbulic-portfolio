@@ -1,9 +1,9 @@
 ---
 title: 'Krunica: a prayer app with no framework, no backend and no build step'
 subtitle: What I learned building a rosary counter as a plain Progressive Web App
-publishedDate: '2026-12-15T09:00:00.000Z'
+publishedDate: '2026-12-09T18:30:00.000Z'
 updatedAt: '2026-12-09T17:30:00.000Z'
-status: draft
+status: published
 ---
 
 <!--

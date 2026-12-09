@@ -14,7 +14,7 @@ technologies:
   - Dokploy
   - Cloudflare
 updatedAt: '2026-12-09T17:00:00.000Z'
-status: draft
+status: published
 ---
 
 <!-- Review before publishing: confirm the practice is fine being named and described this way. -->

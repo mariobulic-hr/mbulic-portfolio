@@ -12,7 +12,7 @@ technologies:
   - HTML
   - Figma
 updatedAt: '2026-12-09T17:00:00.000Z'
-status: draft
+status: published
 ---
 
 <!-- Dates approximate (2016–2017). Application name not recorded, so the descriptive title

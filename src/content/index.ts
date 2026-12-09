@@ -48,7 +48,10 @@ export type Story = StoryFrontmatter & {
   markdown: string
 }
 
+export type ServiceIcon = 'rocket' | 'device-mobile' | 'lifebuoy' | 'handshake'
+
 export type Service = {
+  icon: ServiceIcon
   title: string
   forWho: string
   deliverable: string
