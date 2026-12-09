@@ -18,8 +18,8 @@ export const siteConfig = {
    */
   contact: {
     email: 'hello@mariobulic.com',
-    whatsapp: '', // TODO: international format, e.g. +385911234567
-    booking: '', // TODO: Cal.com / Calendly URL
+    whatsapp: '+385 95 862 7333',
+    booking: 'https://cal.com/mario-bulic-tja75v/30min'
   },
   social: {
     github: 'https://github.com/mariobulic-hr',

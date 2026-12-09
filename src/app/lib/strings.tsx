@@ -19,7 +19,7 @@ const strings = {
     directIntro: 'Skip the form and reach me directly. Same two-working-day reply either way.',
     email: 'Email',
     whatsapp: 'WhatsApp',
-    booking: 'Book a 20-minute call',
+    booking: 'Book a 30-minute call',
     linkedin: 'LinkedIn',
   },
 }
