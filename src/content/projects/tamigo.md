@@ -13,7 +13,7 @@ technologies:
   - SCSS
   - HTML
 updatedAt: '2026-12-09T17:00:00.000Z'
-status: draft
+status: published
 ---
 
 <!-- Dates are year-level; exact months not recorded. "Management was very happy" is reported

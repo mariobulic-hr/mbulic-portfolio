@@ -14,7 +14,7 @@ technologies:
   - Cloudflare
   - Oxygen
 updatedAt: '2026-12-09T17:00:00.000Z'
-status: draft
+status: published
 ---
 
 <!-- Review before publishing: confirm the client is fine being named, and add a sentence on
