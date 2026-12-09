@@ -6,10 +6,8 @@ import {
 } from '@phosphor-icons/react/dist/ssr'
 import type { Icon } from '@phosphor-icons/react'
 import strings from '@/app/lib/strings'
-import { siteConfig } from '@/app/lib/site'
+import { siteConfig, whatsappUrl } from '@/app/lib/site'
 import styles from './ContactOptions.module.css'
-
-const whatsappUrl = (number: string) => `https://wa.me/${number.replace(/[^\d]/g, '')}`
 
 /** Direct ways to reach Mario, for people who will not fill in a four-step form. */
 const ContactOptions = () => {

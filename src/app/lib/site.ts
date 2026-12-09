@@ -34,5 +34,8 @@ export const socialProfiles = [
   siteConfig.social.linktree,
 ]
 
+/** wa.me link for a phone number written in any human format. */
+export const whatsappUrl = (number: string) => `https://wa.me/${number.replace(/[^\d]/g, '')}`
+
 /** Absolute URL for a site-relative path. Structured data and OG tags require absolute URLs. */
 export const absoluteUrl = (path = '/') => new URL(path, siteConfig.url).toString()

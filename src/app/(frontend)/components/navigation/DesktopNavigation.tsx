@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { GithubLogo, LinktreeLogo, LinkedinLogo } from '@phosphor-icons/react'
+import { GithubLogo, LinktreeLogo, LinkedinLogo, WhatsappLogo } from '@phosphor-icons/react'
+import { siteConfig, whatsappUrl } from '@/app/lib/site'
 import styles from './DesktopNavigation.module.css'
 
 const DesktopNavigation = () => {
@@ -19,6 +20,18 @@ const DesktopNavigation = () => {
       <li className={styles.navigationItem}>
         <Link href="/contact">Contact</Link>
       </li>
+      {siteConfig.contact.whatsapp && (
+        <li className={styles.navigationItem}>
+          <a
+            href={whatsappUrl(siteConfig.contact.whatsapp)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Message me on WhatsApp"
+          >
+            <WhatsappLogo size={32} />
+          </a>
+        </li>
+      )}
       <li className={styles.navigationItem}>
         <a
           href="https://github.com/mariobulic-hr"
