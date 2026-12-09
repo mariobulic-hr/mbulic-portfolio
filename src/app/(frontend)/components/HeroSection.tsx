@@ -33,7 +33,7 @@ const HeroSection = ({ homepageData }: { homepageData: Homepage }) => {
               {strings.homepage.quote}
             </Link>
             <span className={styles.heroSectionAside}>
-              <Link href="/stories/introduction">{strings.homepage.about}</Link>
+              <Link href="/about">{strings.homepage.about}</Link>
               {' · '}
               <a href="/MarioBulicResume.pdf" download="MarioBulicResume.pdf">
                 {strings.homepage.resume}

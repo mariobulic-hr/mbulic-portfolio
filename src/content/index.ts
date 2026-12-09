@@ -1,5 +1,5 @@
 import homepageData from './homepage.json'
-import { readCollection, type MarkdownEntry } from './markdown'
+import { readCollection, readSingle, type MarkdownEntry } from './markdown'
 
 /**
  * `draft` keeps an entry in the repo but off the site: it is excluded from the
@@ -96,6 +96,11 @@ const byPublishedDateDesc = (a: Story, b: Story) =>
   new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime()
 
 export const getHomepage = (): Homepage => homepageData as Homepage
+
+type AboutFrontmatter = { title: string; updatedAt: string }
+
+/** The About page: a single markdown file, not part of any collection. */
+export const getAbout = () => flatten(readSingle<AboutFrontmatter>('about.md'))
 
 export const getProjects = (limit?: number): Project[] => {
   const sorted = projects.filter(isPublished).sort(byStartDateDesc)
