@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import strings from '@/app/lib/strings'
-import DotAccent from './DotAccent'
 import styles from './HeroSection.module.css'
 import type { Homepage } from '@/content'
 
@@ -26,28 +25,29 @@ const HeroSection = ({ homepageData }: { homepageData: Homepage }) => {
           />
         </div>
         <div className={styles.heroSectionDescription}>
-          <h1>
-            {strings.homepage.hi}
-            <DotAccent />
-            {homepageData?.title}
-          </h1>
-          <p>{homepageData?.description}</p>
-          <p className={styles.heroSectionCompany}>{homepageData?.company}</p>
+          <p className={styles.heroSectionIntro}>{homepageData.intro}</p>
+          <h1>{homepageData.title}</h1>
+          <p className={styles.heroSectionLead}>{homepageData.description}</p>
           <div className={styles.heroSectionLinks}>
             <Link href="/contact" className={styles.heroSectionLink}>
               {strings.homepage.quote}
             </Link>
-            <Link href="/stories/introduction" className={styles.heroSectionLinkSecondary}>
-              {strings.homepage.about}
-            </Link>
+            <span className={styles.heroSectionAside}>
+              <Link href="/stories/introduction">{strings.homepage.about}</Link>
+              {' · '}
+              <a href="/MarioBulicResume.pdf" download="MarioBulicResume.pdf">
+                {strings.homepage.resume}
+              </a>
+            </span>
           </div>
-          <p className={styles.heroSectionAside}>
-            Or{' '}
-            <a href="/MarioBulicResume.pdf" download="MarioBulicResume.pdf">
-              download my resume
-            </a>
-            .
-          </p>
+          <p className={styles.heroSectionProof}>{homepageData.proof}</p>
+          {homepageData.clients.length > 0 && (
+            <ul className={styles.heroSectionClients} aria-label="Employers and clients">
+              {homepageData.clients.map((client) => (
+                <li key={client}>{client}</li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </div>

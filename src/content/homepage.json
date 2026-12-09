@@ -1,7 +1,16 @@
 {
-  "title": "I'm Mario. I build web and mobile products for founders and agencies.",
-  "description": "Full-stack developer in Split, Croatia, working through my company Šogun Enterprises. I take a product from first sketch to production with Next.js, React Native and TypeScript, and I keep it running afterwards.",
-  "company": "Work is delivered through Šogun Enterprises d.o.o., an EU-registered company in Split, Croatia. Invoices in EUR, contracts in English or Croatian.",
+  "intro": "Hello, I'm Mario.",
+  "title": "Web and mobile products for founders and agencies, built in Split and shipped to production.",
+  "description": "Full-stack developer working through my own company, Šogun Enterprises d.o.o. in Split, Croatia. I take a product from first sketch to production with Next.js, React Native and TypeScript, and keep it running afterwards. Invoices in EUR, contracts in English or Croatian.",
+  "proof": "Four years on Tripadvisor's frontend, Teladoc through Devot, and now technical lead for a German healthcare agency alongside my own clients.",
+  "clients": [
+    "Tripadvisor",
+    "Teladoc",
+    "Kurvenkratzer",
+    "Strives AI",
+    "Route Dalmatia",
+    "Tamigo"
+  ],
   "techStack": [
     "TypeScript",
     "React",

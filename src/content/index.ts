@@ -56,9 +56,15 @@ export type Service = {
 }
 
 export type Homepage = {
+  /** Short greeting line above the headline. */
+  intro: string
+  /** The pitch; this is the h1. */
   title: string
   description: string
-  company: string
+  /** One sentence of track record shown under the CTA. */
+  proof: string
+  /** Employers and clients, newest/biggest first, shown as plain text. */
+  clients: string[]
   techStack: string[]
   services: Service[]
 }

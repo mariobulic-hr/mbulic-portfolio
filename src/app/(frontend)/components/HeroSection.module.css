@@ -1,132 +1,131 @@
 .heroSection {
-    padding: 4rem 0;
-    text-align: center;
+    padding: 5rem 0 3rem;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
-    height: calc(100dvh - var(--nav-height) - 100px);
+
     @media (max-width: 768px) {
         padding: 0 0 2rem;
-        height: 100%;
     }
 }
 
 .heroSectionContent {
     display: flex;
     flex-direction: row;
-    align-items: center;
-    justify-content: center;
+    align-items: flex-start;
+    gap: 3rem;
 
     @media (max-width: 768px) {
         flex-direction: column;
+        gap: 2rem;
     }
 }
 
 .heroSectionImage {
-    height: 400px;
-    width: 400px;
-    margin-right: 2rem;
+    flex: 0 0 360px;
+    height: 440px;
     border-radius: 10px;
     overflow: hidden;
 
+    @media (max-width: 1024px) {
+        flex-basis: 300px;
+        height: 380px;
+    }
+
     @media (max-width: 768px) {
+        flex-basis: auto;
         width: 100%;
-        margin-right: 0;
-        margin-bottom: 2rem;
+        height: 320px;
         border-radius: 0;
     }
 }
 
 .heroSectionDescription {
-    flex: 65%;
+    flex: 1 1 auto;
+    min-width: 0;
     text-align: left;
+
     @media (max-width: 768px) {
         padding: 0 2rem;
     }
 }
 
-.heroSectionDescription h1 {
-    margin-top: 0;
+.heroSectionIntro {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    color: var(--light-accent);
 }
 
-.heroSectionCompany {
-    margin: -0.5rem 0 1.5rem;
-    font-size: 0.9rem;
-    line-height: 1.5;
-    color: var(--light-accent);
+.heroSectionDescription h1 {
+    margin: 0 0 1.25rem;
+    font-size: 2.75rem;
+    line-height: 1.12;
+    max-width: 20ch;
+
+    @media (max-width: 1024px) {
+        font-size: 2.1rem;
+    }
+
+    @media (max-width: 768px) {
+        font-size: 1.75rem;
+        max-width: none;
+    }
+}
+
+.heroSectionLead {
+    margin: 0 0 1.75rem;
+    max-width: 58ch;
+    color: var(--light-background);
 }
 
 .heroSectionLinks {
     display: flex;
-    flex-direction: row;
-    gap: 1rem;
-    @media (max-width: 768px) {
-        flex-direction: column;
-    }
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-bottom: 2rem;
 }
 
 .heroSectionLink {
     background-color: var(--primary-accent);
     /* Dark text on coral is 6.20:1 (AA); white is only 2.70:1. */
     color: var(--dark-background);
-    padding: 0.5rem 1rem;
+    padding: 0.6rem 1.1rem;
     font-weight: 600;
 }
 
-.heroSectionLinkSecondary {
-    border: 1px solid var(--primary-accent);
-    background-color: transparent;
-    color: var(--primary-accent);
-    padding: 0.5rem 1rem;
-    position: relative;
-    overflow: hidden;
-    transition: color 0.3s ease;
-}
-
-.heroSectionLinkSecondary::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--primary-accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-    z-index: -1;
-    will-change: transform;
-}
-
-.heroSectionLinkSecondary:hover {
-    /* The ::before sweep fills this with coral on hover, so the text goes dark. */
-    color: var(--dark-background);
-}
-
-.heroSectionLinkSecondary:hover::before {
-    transform: scaleX(1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .heroSectionLinkSecondary,
-    .heroSectionLinkSecondary::before {
-        transition: none;
-    }
-}
-
 .heroSectionAside {
-    margin: 1.25rem 0 0;
     font-size: 0.95rem;
     color: var(--light-accent);
 }
 
 .heroSectionAside a {
-    color: var(--primary-accent);
+    color: var(--light-background);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
 .heroSectionAside a:hover {
+    color: var(--primary-accent);
+}
+
+.heroSectionProof {
+    margin: 0 0 0.75rem;
+    max-width: 58ch;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--light-accent);
+}
+
+/* Plain-text client row: names, not logos, set small and quiet. */
+.heroSectionClients {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 600;
     color: var(--light-background);
 }
