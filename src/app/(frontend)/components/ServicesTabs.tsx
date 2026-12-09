@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import Link from 'next/link'
 import strings from '@/app/lib/strings'
 import { siteConfig, whatsappUrl } from '@/app/lib/site'
@@ -18,7 +18,10 @@ const number = (index: number) => String(index + 1).padStart(2, '0')
  */
 export default function ServicesTabs({ services }: { services: Service[] }) {
   const [active, setActive] = useState(0)
-  const baseId = useId()
+  // The section renders once per page, so static ids are safe and, unlike
+  // useId, identical on server and client (the tree under PageTransition
+  // differs between the two renders and made useId drift).
+  const baseId = 'services'
   const trackRef = useRef<HTMLDivElement>(null)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
 
