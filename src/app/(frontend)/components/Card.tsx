@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import styles from './Card.module.css'
-import type { Project } from '@/content'
+import { isAgencyWork, type Project } from '@/content'
 import { excerptFromMarkdown, truncateAtWord } from '@/app/lib/utils'
 
 const MAX_VISIBLE_TECHNOLOGIES = 3
@@ -28,6 +28,9 @@ const Card = ({ projects }: { projects: Project[] }) => {
         </div>
 
         <h3 className={styles.projectTitle}>{project.title}</h3>
+        <span className={styles.projectEngagement}>
+          {isAgencyWork(project) ? 'Agency contract' : 'Client work'}
+        </span>
         <p className={styles.projectExcerpt}>{excerpt}</p>
 
         {visible.length > 0 && (

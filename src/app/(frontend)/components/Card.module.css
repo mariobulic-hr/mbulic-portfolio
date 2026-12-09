@@ -71,6 +71,16 @@
     color: #fff;
 }
 
+.projectEngagement {
+    display: inline-block;
+    margin: 0 0 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--light-accent);
+}
+
 .projectExcerpt {
     margin: 0 0 1.5rem;
     font-size: 0.92rem;

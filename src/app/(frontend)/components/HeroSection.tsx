@@ -32,6 +32,7 @@ const HeroSection = ({ homepageData }: { homepageData: Homepage }) => {
             {homepageData?.title}
           </h1>
           <p>{homepageData?.description}</p>
+          <p className={styles.heroSectionCompany}>{homepageData?.company}</p>
           <div className={styles.heroSectionLinks}>
             <Link href="/contact" className={styles.heroSectionLink}>
               {strings.homepage.quote}

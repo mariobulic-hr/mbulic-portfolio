@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import HeroSection from './components/HeroSection'
 import { Projects } from './components/Projects'
+import { Services } from './components/Services'
 import { getHomepage } from '@/content'
 import { siteConfig } from '@/app/lib/site'
 
@@ -22,6 +23,7 @@ export default function Home() {
   return (
     <>
       <HeroSection homepageData={homepageData} />
+      <Services services={homepageData.services} />
       <Projects isHomePage={true} />
     </>
   )

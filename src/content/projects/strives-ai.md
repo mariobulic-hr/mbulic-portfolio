@@ -1,6 +1,7 @@
 ---
 title: Strives AI
 subtitle: 'AI-powered business planning platform'
+engagement: direct
 role: 'Frontend and AI Engineer'
 timeStart: '2025-01-01T12:00:00.000Z'
 timeEnd: '2026-01-12T12:00:00.000Z'

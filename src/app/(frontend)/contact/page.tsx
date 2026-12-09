@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import QuoteForm from '@/app/(frontend)/components/form-elements/QuoteForm'
 import { JsonLd, breadcrumbSchema } from '@/app/lib/structured-data'
 import { absoluteUrl } from '@/app/lib/site'
+import ContactOptions from '@/app/(frontend)/components/ContactOptions'
 import styles from './page.module.css'
 
 const PAGE_DESCRIPTION =
@@ -29,6 +30,7 @@ const ContactPage = () => {
         Four short steps. I reply to every enquiry within two working days with what I think the
         project needs and a rough estimate.
       </p>
+      <ContactOptions />
       <QuoteForm />
       <JsonLd
         data={breadcrumbSchema([

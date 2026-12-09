@@ -1,6 +1,7 @@
 ---
 title: Wedding Venues Croatia
-subtitle: Personal project
+subtitle: Direct client work
+engagement: direct
 role: Full-stack Developer
 timeStart: '2024-08-15T12:00:00.000Z'
 timeEnd: '2025-01-01T12:00:00.000Z'

@@ -12,6 +12,15 @@ export const siteConfig = {
     country: 'Croatia',
     countryCode: 'HR',
   },
+  /**
+   * Direct contact options shown above the enquiry form. An empty string hides
+   * that option, so fill in the number / booking URL before it goes live.
+   */
+  contact: {
+    email: 'hello@mariobulic.com',
+    whatsapp: '', // TODO: international format, e.g. +385911234567
+    booking: '', // TODO: Cal.com / Calendly URL
+  },
   social: {
     github: 'https://github.com/mariobulic-hr',
     linkedin: 'https://linkedin.com/in/mariobulic',

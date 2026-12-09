@@ -1,6 +1,7 @@
 ---
 title: 'Škiljo - Comedian'
 subtitle: Wordpress Website solution
+engagement: direct
 role: WordPress Developer
 timeStart: '2020-06-01T12:00:00.000Z'
 timeEnd: '2020-08-01T12:00:00.000Z'

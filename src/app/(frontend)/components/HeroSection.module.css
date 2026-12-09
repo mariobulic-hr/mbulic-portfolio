@@ -50,6 +50,13 @@
     margin-top: 0;
 }
 
+.heroSectionCompany {
+    margin: -0.5rem 0 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--light-accent);
+}
+
 .heroSectionLinks {
     display: flex;
     flex-direction: row;
