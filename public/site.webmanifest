@@ -1,7 +1,7 @@
 {
-  "name": "Mario Bulic - Software Developer",
+  "name": "Mario Bulic - Full-stack Developer",
   "short_name": "Mario Bulic",
-  "description": "Full-stack developer in Split, Croatia. Building web and mobile products with Next.js, React Native, and TypeScript.",
+  "description": "Full-stack developer in Split, Croatia. Web and mobile products for founders and agencies, from first sketch to production.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#121f28",
@@ -16,6 +16,12 @@
       "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "/maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
