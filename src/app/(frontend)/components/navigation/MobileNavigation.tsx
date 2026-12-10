@@ -42,6 +42,13 @@ const MobileNavigation = () => {
             Stories
           </Link>
           <Link
+            href="/about"
+            className={pathname === '/about' ? styles.active : ''}
+            onClick={closeDrawer}
+          >
+            About
+          </Link>
+          <Link
             href="/contact"
             className={pathname === '/contact' ? styles.active : ''}
             onClick={closeDrawer}

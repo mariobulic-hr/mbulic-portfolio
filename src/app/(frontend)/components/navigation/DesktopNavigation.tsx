@@ -18,6 +18,9 @@ const DesktopNavigation = () => {
         <Link href="/stories">Stories</Link>
       </li>
       <li className={styles.navigationItem}>
+        <Link href="/about">About</Link>
+      </li>
+      <li className={styles.navigationItem}>
         <Link href="/contact">Contact</Link>
       </li>
       {siteConfig.contact.whatsapp && (
