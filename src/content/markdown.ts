@@ -78,6 +78,13 @@ export type MarkdownEntry<TFrontmatter> = {
   markdown: string
 }
 
+/** Reads one .md file in the content folder, e.g. a standalone page. */
+export const readSingle = <TFrontmatter>(file: string): MarkdownEntry<TFrontmatter> => {
+  const raw = fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8')
+  const { data, content } = matter(raw)
+  return { slug: file.replace(/\.md$/, ''), frontmatter: data as TFrontmatter, markdown: content }
+}
+
 /**
  * Reads every .md file in a content subfolder. The slug is the filename, which keeps
  * it unique by construction and makes the route segment obvious from the file tree.

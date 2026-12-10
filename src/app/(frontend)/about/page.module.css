@@ -1,0 +1,24 @@
+/* Same reading measure and rhythm as a story body, without the dated header. */
+.aboutContent {
+    max-width: 68ch;
+    margin: -2rem auto 0;
+    padding: 0 2rem;
+}
+
+.aboutContent p {
+    margin: 0 0 1.5rem 0;
+}
+
+.aboutContent :is(h2, h3) {
+    margin-top: 3rem;
+}
+
+.aboutContent a {
+    color: var(--primary-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.aboutContent a:hover {
+    color: var(--light-background);
+}

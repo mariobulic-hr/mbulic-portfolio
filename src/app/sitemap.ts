@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { getProjects, getStories } from '@/content'
+import { getAbout, getProjects, getStories } from '@/content'
 import { siteConfig } from '@/app/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -43,6 +43,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: storiesIndexLastModified,
       changeFrequency: 'weekly',
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: new Date(getAbout().updatedAt),
+      changeFrequency: 'monthly',
+      priority: 0.6,
     },
     {
       url: `${baseUrl}/contact`,

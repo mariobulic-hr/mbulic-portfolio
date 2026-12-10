@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: 'Mario Bulic',
-  title: 'Mario Bulic - Software Developer',
+  title: 'Mario Bulic - Full-stack Developer, Split',
   description:
     'Full-stack developer in Split, Croatia. I build fast, well-made web and mobile products with Next.js, React Native, and TypeScript, from first sketch to production.',
   url: process.env.NEXT_PUBLIC_URL || 'https://mariobulic.com',

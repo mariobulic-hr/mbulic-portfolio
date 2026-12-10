@@ -3,7 +3,7 @@ title: About me
 subtitle: My career path
 publishedDate: '2025-03-17T12:00:00.000Z'
 updatedAt: '2026-12-09T16:30:00.000Z'
-status: published
+status: draft
 ---
 
 ## Hey there! I'm Mario Bulić

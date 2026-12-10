@@ -6,7 +6,7 @@ const strings = {
   homepage: {
     quote: 'Start a project',
     about: 'About me',
-    hi: 'Hello',
+    resume: 'Résumé (PDF)',
   },
   services: {
     title: 'What I can do for you',

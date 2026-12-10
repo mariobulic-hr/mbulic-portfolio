@@ -1,5 +1,0 @@
-.dotAccent {
-    color: var(--primary-accent);
-    /* The dot follows "Hello" directly; the gap belongs after it. */
-    margin-right: 0.35em;
-}

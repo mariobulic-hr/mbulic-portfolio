@@ -1,5 +1,5 @@
 import homepageData from './homepage.json'
-import { readCollection, type MarkdownEntry } from './markdown'
+import { readCollection, readSingle, type MarkdownEntry } from './markdown'
 
 /**
  * `draft` keeps an entry in the repo but off the site: it is excluded from the
@@ -56,9 +56,15 @@ export type Service = {
 }
 
 export type Homepage = {
+  /** Short greeting line above the headline. */
+  intro: string
+  /** The pitch; this is the h1. */
   title: string
   description: string
-  company: string
+  /** One sentence of track record shown under the CTA. */
+  proof: string
+  /** Employers and clients, newest/biggest first, shown as plain text. */
+  clients: string[]
   techStack: string[]
   services: Service[]
 }
@@ -90,6 +96,11 @@ const byPublishedDateDesc = (a: Story, b: Story) =>
   new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime()
 
 export const getHomepage = (): Homepage => homepageData as Homepage
+
+type AboutFrontmatter = { title: string; updatedAt: string }
+
+/** The About page: a single markdown file, not part of any collection. */
+export const getAbout = () => flatten(readSingle<AboutFrontmatter>('about.md'))
 
 export const getProjects = (limit?: number): Project[] => {
   const sorted = projects.filter(isPublished).sort(byStartDateDesc)
